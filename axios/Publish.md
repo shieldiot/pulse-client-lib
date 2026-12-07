@@ -21,18 +21,6 @@ Go to another folder (the consumer project) and run:
 Uninstall the globally-installed package:
 `npm uninstall pulse-lib -g`
 
-# Step by Step CI/CD install (repeat git actions workflow)
+# Publishing
 
-Set env variable (token for shieldiot-info):
-`export NODE_AUTH_TOKEN="put_your_npm_token_here"`
-
-Add Scope:
-`node tools/packagejson name @shieldiot/pulse-lib`
-
-Bump Version:
-`node tools/packagejson version 1.0.14`
-
-Publish to NPM
-`npm publish`
-
-
+Versions are published only by pulse-api master builds, through the `shieldiot/pulse-client-lib` GitHub mirror with npm trusted publishing. npm tokens are disallowed on this package, so manual `npm publish` doesn't work. See `docs/client-lib-publishing.md` in pulse-api.
