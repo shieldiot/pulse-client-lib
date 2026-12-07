@@ -46,7 +46,8 @@ jobs:
           npm run build
           cd dist/ngx-pulseiot-lib
           npm version "$VERSION" --no-git-tag-version
-          npm publish --access public
+          if [[ "$NG" == "20" ]]; then DIST_TAG=angular20; else DIST_TAG=latest; fi
+          npm publish --access public --tag "$DIST_TAG"
 
       - name: Publish @shieldiot/pulse-lib
         if: startsWith(github.ref_name, 'axios-v')
