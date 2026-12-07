@@ -1,0 +1,59 @@
+
+import { RestUtils } from '../../rest-utils';
+
+import { EntitiesResponse } from '../model';
+import { Insight } from '../model';
+import { SeverityTypeCode } from '../model';
+import { EntityResponse } from '../model';
+import { Distribution } from '../model';
+
+// UsrInsightsEndPoint is a list of insights related actions 
+export class UsrInsightsService {
+
+  // URL to web api
+  private baseUrl = '/insights';
+
+  // Class constructor
+  constructor(private apiUrl: string, private rest: RestUtils) {
+    this.baseUrl = apiUrl + this.baseUrl;
+  }
+
+  /**
+   * Find daily insights
+   */
+  getDailyInsights(dayId?: string) {
+    return this.rest.get<EntitiesResponse<Insight>>(`${this.baseUrl}/daily/${dayId}`);
+  }
+
+  /**
+   * Find insights by query
+   */
+  find(streamId?: string, search?: string, from?: number, to?: number, sort?: string, page?: number, size?: number, severity?: SeverityTypeCode[]) {
+    const params = [];
+    if (streamId != null) { params.push(`streamId=${encodeURIComponent(String(streamId))}`); }
+    if (search != null) { params.push(`search=${encodeURIComponent(String(search))}`); }
+    if (from != null) { params.push(`from=${encodeURIComponent(String(from))}`); }
+    if (to != null) { params.push(`to=${encodeURIComponent(String(to))}`); }
+    if (sort != null) { params.push(`sort=${encodeURIComponent(String(sort))}`); }
+    if (page != null) { params.push(`page=${encodeURIComponent(String(page))}`); }
+    if (size != null) { params.push(`size=${encodeURIComponent(String(size))}`); }
+    if (severity != null) { params.push(`severity=${encodeURIComponent(String(severity))}`); }
+
+		return this.rest.get<EntitiesResponse<Insight>>(`${this.baseUrl}`, ...params);
+  }
+
+  /**
+   * Get a single insight by id
+   */
+  get(id?: string) {
+    return this.rest.get<EntityResponse<Insight>>(`${this.baseUrl}/${id}`);
+  }
+
+  /**
+   * Get alerts distribution by severity filtered by query
+   */
+  countAlertsBySeverity(id?: string) {
+    return this.rest.get<EntityResponse<Distribution<number>>>(`${this.baseUrl}/count-alerts/by-severity/${id}`);
+  }
+
+}
