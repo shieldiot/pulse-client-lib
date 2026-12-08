@@ -33,6 +33,7 @@ export * from './UsrAlertsService';
 export * from './UsrDevicesService';
 export * from './UsrNetworkService';
 export * from './UsrPrivateTopologyService';
+export * from './UsrPublicTopologyService';
 export * from './UsrAiExplainService';
 
 

@@ -9,6 +9,7 @@ export * from './UsrInsightsService';
 export * from './SysStreamsService';
 export * from './UsrNotificationMessagesService';
 export * from './UsrPrivateTopologyService';
+export * from './UsrPublicTopologyService';
 export * from './UsrUserService';
 export * from './SupportLogoService';
 export * from './SysAuditLogService';

@@ -11,6 +11,7 @@ import { UsrInsightsService } from './services';
 import { SysStreamsService } from './services';
 import { UsrNotificationMessagesService } from './services';
 import { UsrPrivateTopologyService } from './services';
+import { UsrPublicTopologyService } from './services';
 import { UsrUserService } from './services';
 import { SupportLogoService } from './services';
 import { SysAuditLogService } from './services';
@@ -73,6 +74,7 @@ export class PulseClient {
 		this.SysStreamsService = new SysStreamsService(apiUrl, this.restSvc);
 		this.UsrNotificationMessagesService = new UsrNotificationMessagesService(apiUrl, this.restSvc);
 		this.UsrPrivateTopologyService = new UsrPrivateTopologyService(apiUrl, this.restSvc);
+		this.UsrPublicTopologyService = new UsrPublicTopologyService(apiUrl, this.restSvc);
 		this.UsrUserService = new UsrUserService(apiUrl, this.restSvc);
 		this.SupportLogoService = new SupportLogoService(apiUrl, this.restSvc);
 		this.SysAuditLogService = new SysAuditLogService(apiUrl, this.restSvc);
@@ -111,6 +113,7 @@ export class PulseClient {
 	public readonly SysStreamsService: SysStreamsService;
 	public readonly UsrNotificationMessagesService: UsrNotificationMessagesService;
 	public readonly UsrPrivateTopologyService: UsrPrivateTopologyService;
+	public readonly UsrPublicTopologyService: UsrPublicTopologyService;
 	public readonly UsrUserService: UsrUserService;
 	public readonly SupportLogoService: SupportLogoService;
 	public readonly SysAuditLogService: SysAuditLogService;
