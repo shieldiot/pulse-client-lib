@@ -9,6 +9,8 @@ import { ActionResponse } from '../model';
 import { EntitiesResponse } from '../model';
 import { Device } from '../model';
 import { PublicTopologyTimelineParams } from '../model';
+import { PrivateTopologyQueryParseParams } from '../model';
+import { PrivateNetworkQueryResult } from '../model';
 
 // UsrPublicTopologyEndPoint serves the Public Network (internet services) topology view (SHIEL-7387). 
 export class UsrPublicTopologyService {
@@ -58,6 +60,13 @@ export class UsrPublicTopologyService {
    */
   sessionsTimeline(body?: PublicTopologyTimelineParams) {
     return this.rest.post<TimeDataPoint<number>[]>(`${this.baseUrl}/sessions-timeline`, typeof body === 'object' ? JSON.stringify(body) : body);
+  }
+
+  /**
+   * Parse a free-text query into Public Network filter conditions via the AI query builder
+   */
+  parse(body?: PrivateTopologyQueryParseParams) {
+    return this.rest.post<EntityResponse<PrivateNetworkQueryResult>>(`${this.baseUrl}/query/parse`, typeof body === 'object' ? JSON.stringify(body) : body);
   }
 
 }
