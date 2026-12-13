@@ -8,6 +8,7 @@ import { Insight } from '../model';
 import { SeverityTypeCode } from '../model';
 import { EntityResponse } from '../model';
 import { Distribution } from '../model';
+import { ActionResponse } from '../model';
 
 // UsrInsightsEndPoint is a list of insights related actions 
 @Injectable({
@@ -52,6 +53,13 @@ export class UsrInsightsService {
    */
   get(id?: string) {
     return this.rest.get<EntityResponse<Insight>>(`${this.baseUrl}/${id}`);
+  }
+
+  /**
+   * Delete insight (ShieldIoT Super Users only)
+   */
+  delete(id?: string) {
+    return this.rest.delete<ActionResponse>(`${this.baseUrl}/${id}`);
   }
 
   /**
