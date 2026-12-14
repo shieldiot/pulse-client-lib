@@ -63,6 +63,13 @@ export class UsrInsightsService {
   }
 
   /**
+   * Change insight severity (ShieldIoT Super Users only)
+   */
+  setSeverity(id?: string, severity?: SeverityTypeCode) {
+    return this.rest.post<ActionResponse>(`${this.baseUrl}/${id}/severity/${severity}`, '');
+  }
+
+  /**
    * Get alerts distribution by severity filtered by query
    */
   countAlertsBySeverity(id?: string) {
