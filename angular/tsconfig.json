@@ -2,7 +2,6 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "./",
     "outDir": "./dist/out-tsc",
     "strictPropertyInitialization": false,
     "forceConsistentCasingInFileNames": true,
@@ -14,11 +13,10 @@
     "sourceMap": true,
     "paths": {
       "ngx-pulseiot-lib": [
-        "dist/ngx-pulseiot-lib"
+        "./dist/ngx-pulseiot-lib"
       ]
     },
     "declaration": false,
-    "downlevelIteration": true,
     "experimentalDecorators": true,
     "moduleResolution": "bundler",
     "importHelpers": true,

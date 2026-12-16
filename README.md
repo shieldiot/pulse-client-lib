@@ -8,6 +8,7 @@ It exists only to publish these packages to npmjs.com with npm trusted publishin
 |---|---|---|
 | `@shieldiot/ngx-pulseiot-lib` (Angular 20) | `ngx-v2.20.N` | `2.20.N` |
 | `@shieldiot/ngx-pulseiot-lib` (Angular 21) | `ngx-v2.21.N` | `2.21.N` |
+| `@shieldiot/ngx-pulseiot-lib` (Angular 22) | `ngx-v2.22.N` | `2.22.N` |
 | `@shieldiot/pulse-lib` (Axios) | `axios-v2.0.N` | `2.0.N` |
 
 `N` is the pulse-api Bitbucket build number. Pushing a tag runs `.github/workflows/publish.yml` in the `npm-publish` environment.

@@ -37,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="${TAG#ngx-v}"
-          [[ "$VERSION" =~ ^2\.(20|21)\.[0-9]+$ ]] || { echo "Unexpected tag $TAG"; exit 1; }
+          [[ "$VERSION" =~ ^2\.(20|21|22)\.[0-9]+$ ]] || { echo "Unexpected tag $TAG"; exit 1; }
           NG="${BASH_REMATCH[1]}"
           cp -f "package.json.v$NG" package.json
           cp -f "projects/ngx-pulseiot-lib/package.json.v$NG" projects/ngx-pulseiot-lib/package.json
@@ -46,7 +46,7 @@ jobs:
           npm run build
           cd dist/ngx-pulseiot-lib
           npm version "$VERSION" --no-git-tag-version
-          if [[ "$NG" == "20" ]]; then DIST_TAG=angular20; else DIST_TAG=latest; fi
+          if [[ "$NG" == "21" ]]; then DIST_TAG=latest; else DIST_TAG="angular$NG"; fi
           npm publish --access public --tag "$DIST_TAG"
 
       - name: Publish @shieldiot/pulse-lib
