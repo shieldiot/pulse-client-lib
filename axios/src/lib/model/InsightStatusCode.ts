@@ -2,7 +2,7 @@
 import { Tuple } from '.';
 
 
-// InsightStatusCode represents the list of insight statuses: INACTIVE | PENDING | ACTIVE
+// InsightStatusCode represents the list of insight statuses: INACTIVE | PENDING | ACTIVE | DELETED
 export enum InsightStatusCode {
 
     // Undefined [0] 
@@ -17,6 +17,9 @@ export enum InsightStatusCode {
     // Active insight [3] 
     ACTIVE = 3,
 
+    // Deleted by a user (kept, but hidden from users) [4] 
+    DELETED = 4,
+
 }
 
 // Return list of InsightStatusCode values and their display names
@@ -26,6 +29,7 @@ export function GetInsightStatusCodes() : Tuple<InsightStatusCode, string>[] {
 	result.push(new Tuple<InsightStatusCode, string>(InsightStatusCode.INACTIVE, 'InsightStatusCode.INACTIVE'))
 	result.push(new Tuple<InsightStatusCode, string>(InsightStatusCode.PENDING, 'InsightStatusCode.PENDING'))
 	result.push(new Tuple<InsightStatusCode, string>(InsightStatusCode.ACTIVE, 'InsightStatusCode.ACTIVE'))
+	result.push(new Tuple<InsightStatusCode, string>(InsightStatusCode.DELETED, 'InsightStatusCode.DELETED'))
 	
     return result;
 }
@@ -37,6 +41,7 @@ export function MapInsightStatusCodes() : Map<InsightStatusCode, string> {
 	result.set(InsightStatusCode.INACTIVE, 'Inactive');
 	result.set(InsightStatusCode.PENDING, 'Pending');
 	result.set(InsightStatusCode.ACTIVE, 'Active');
+	result.set(InsightStatusCode.DELETED, 'Deleted');
 	
     return result;
 }

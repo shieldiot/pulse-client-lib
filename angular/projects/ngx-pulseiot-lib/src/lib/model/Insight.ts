@@ -3,6 +3,8 @@ import { DirectionContextCode } from './DirectionContextCode';
 import { RegulatoryViolation } from './RegulatoryViolation';
 import { MitreAttackCategory } from './MitreAttackCategory';
 import { BaseEntity } from './BaseEntity';
+import { InsightCategoryCode } from './InsightCategoryCode';
+import { InsightRecurrenceCode } from './InsightRecurrenceCode';
 import { InsightTypeCode } from './InsightTypeCode';
 import { InsightStatusCode } from './InsightStatusCode';
 import { SeverityTypeCode } from './SeverityTypeCode';
@@ -27,7 +29,7 @@ export class Insight extends BaseEntity {
 	// Insight type: UNDEFINED | EVENTS | STATISTICS 
 	public type: InsightTypeCode;
 
-	// Insight status: UNDEFINED | INACTIVE | PENDING | ACTIVE 
+	// Insight status: UNDEFINED | INACTIVE | PENDING | ACTIVE | DELETED 
 	public status: InsightStatusCode;
 
 	// The string representing the insight description in the UI 
@@ -66,6 +68,39 @@ export class Insight extends BaseEntity {
 	// 
 	public affectedDeviceCount: number;
 
+	// Id of the finding this insight reports 
+	public findingId: string;
+
+	// Kind of problem: UNDEFINED | C2 | EXFILTRATION | ... 
+	public category: InsightCategoryCode;
+
+	// The one IP, internal ip:port or domain the insight is about (empty if none or several) 
+	public primaryIndicator: string;
+
+	// Relation to earlier reports: UNDEFINED | NEW | RECURRING | REAPPEARED 
+	public recurrence: InsightRecurrenceCode;
+
+	// First day the finding was reported (yyyymmdd) 
+	public firstSeenDayId: number;
+
+	// Number of days the finding was seen, including this one 
+	public timesSeen: number;
+
+	// Severity of the previous report 
+	public previousSeverity: SeverityTypeCode;
+
+	// Severity as rated by the AI, before any user change 
+	public modelSeverity: SeverityTypeCode;
+
+	// User who deleted the insight 
+	public deletedBy: string;
+
+	// Time of the delete (0 = not deleted) 
+	public deletedOn: number;
+
+	// Optional reason given by the user 
+	public deleteReason: string;
+
 }
 
 // New empty instance
@@ -92,6 +127,17 @@ export function NewInsight() : Insight {
 	result.regulatoryViolations = [];
 	result.mitreAttackCategories = [];
 	result.affectedDeviceCount = 0;
+	result.findingId = '';
+	result.category = 0;
+	result.primaryIndicator = '';
+	result.recurrence = 0;
+	result.firstSeenDayId = 0;
+	result.timesSeen = 0;
+	result.previousSeverity = 0;
+	result.modelSeverity = 0;
+	result.deletedBy = '';
+	result.deletedOn = 0;
+	result.deleteReason = '';
 	return result;
 }
 

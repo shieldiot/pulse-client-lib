@@ -9,6 +9,7 @@ import { SeverityTypeCode } from '../model';
 import { EntityResponse } from '../model';
 import { Distribution } from '../model';
 import { ActionResponse } from '../model';
+import { InsightFinding } from '../model';
 
 // UsrInsightsEndPoint is a list of insights related actions 
 @Injectable({
@@ -58,8 +59,28 @@ export class UsrInsightsService {
   /**
    * Delete insight (ShieldIoT Super Users only)
    */
-  delete(id?: string) {
-    return this.rest.delete<ActionResponse>(`${this.baseUrl}/${id}`);
+  delete(id?: string, reason?: string) {
+    const params = [];
+    if (reason != null) { params.push(`reason=${encodeURIComponent(String(reason))}`); }
+
+		return this.rest.delete<ActionResponse>(`${this.baseUrl}/${id}`, ...params);
+  }
+
+  /**
+   * Find deleted findings, the newest delete first (ShieldIoT Super Users only)
+   */
+  findDeleted(streamId?: string) {
+    const params = [];
+    if (streamId != null) { params.push(`streamId=${encodeURIComponent(String(streamId))}`); }
+
+		return this.rest.get<EntitiesResponse<InsightFinding>>(`${this.baseUrl}/deleted`, ...params);
+  }
+
+  /**
+   * Restore a deleted finding and the insights hidden by the delete (ShieldIoT Super Users only)
+   */
+  restore(findingId?: string) {
+    return this.rest.post<ActionResponse>(`${this.baseUrl}/deleted/${findingId}/restore`, '');
   }
 
   /**
