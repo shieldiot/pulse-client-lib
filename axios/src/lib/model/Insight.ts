@@ -92,6 +92,9 @@ export class Insight extends BaseEntity {
 	// Severity as rated by the AI, before any user change 
 	public modelSeverity: SeverityTypeCode;
 
+	// Why the insight has this severity, empty if it is the AI's severity 
+	public severityReason: string;
+
 	// User who deleted the insight 
 	public deletedBy: string;
 
@@ -135,6 +138,7 @@ export function NewInsight() : Insight {
 	result.timesSeen = 0;
 	result.previousSeverity = 0;
 	result.modelSeverity = 0;
+	result.severityReason = '';
 	result.deletedBy = '';
 	result.deletedOn = 0;
 	result.deleteReason = '';

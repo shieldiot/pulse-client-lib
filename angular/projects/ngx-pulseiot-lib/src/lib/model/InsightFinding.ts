@@ -79,6 +79,9 @@ export class InsightFinding extends BaseEntity {
 	// Severity that users saw last on a day before LastSeenDayId (UNDEFINED = none) 
 	public previousSeverity: SeverityTypeCode;
 
+	// Scale of the stored ratings: 0 = chosen by the AI, 1 = rules (SHIEL-7534) 
+	public severityScale: number;
+
 	// Severity set by a user (UNDEFINED = none) 
 	public userSeverity: SeverityTypeCode;
 
@@ -146,6 +149,7 @@ export function NewInsightFinding() : InsightFinding {
 	result.reopenedDayId = 0;
 	result.reopenReason = '';
 	result.previousSeverity = 0;
+	result.severityScale = 0;
 	result.userSeverity = 0;
 	result.userSeverityBase = 0;
 	result.deletedSeverity = 0;
